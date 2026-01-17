@@ -1,11 +1,10 @@
 import { createCookie } from 'react-router'
 import { createTypedCookie } from 'remix-utils/typed-cookie'
 
-import { zThemeMode, type ThemeMode } from '@/theme/theme.schema'
+import { type ThemeMode, zThemeMode } from '@/theme/theme.schema'
 
 const THEME_COOKIE_NAME = 'rr_theme' as const
 
-// biome-ignore lint/nursery/noProcessEnv: process env usage for cookie secret
 const THEME_COOKIE_SECRET = process.env.COOKIE_SECRET ?? 'superSECRET'
 
 const cookie = createCookie(THEME_COOKIE_NAME, {

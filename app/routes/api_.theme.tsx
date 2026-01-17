@@ -1,9 +1,8 @@
 import { data } from 'react-router'
-
-import type { Route } from './+types/api_.theme'
+import { THEME_INPUT_NAME, zThemeMode } from '@/theme/theme.schema'
 
 import { getThemeSetCookieValue } from '@/theme/theme.server'
-import { THEME_INPUT_NAME, zThemeMode } from '@/theme/theme.schema'
+import type { Route } from './+types/api_.theme'
 
 export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()

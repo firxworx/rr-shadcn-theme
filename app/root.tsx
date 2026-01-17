@@ -14,9 +14,9 @@ import {
 import type { Route } from './+types/root'
 import '@/styles/app.css'
 
-import { getTheme } from '@/theme/theme.server'
-import { ThemeMenu } from '@/theme/theme.components'
 import { Logo } from '@/components/layout/logo'
+import { ThemeMenu } from '@/theme/theme.components'
+import { getTheme } from '@/theme/theme.server'
 
 export async function loader({ request }: Route.LoaderArgs) {
   const theme = await getTheme(request)

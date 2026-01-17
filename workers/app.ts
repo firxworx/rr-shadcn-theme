@@ -1,9 +1,7 @@
-import { createRequestHandler } from 'react-router'
-
-// @ts-ignore - no types until build
 import * as build from 'virtual:react-router/server-build'
+import { createRequestHandler, RouterContextProvider } from 'react-router'
 
-import { adapterContext, type AdapterContext } from '@/adapter.context'
+import { adapterContext } from '@/adapter.context'
 
 // const build = await import('virtual:react-router/server-build')
 const handler = createRequestHandler(build)
@@ -11,14 +9,13 @@ const handler = createRequestHandler(build)
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     try {
-      const contextValue: AdapterContext = {
+      const context = new RouterContextProvider()
+      context.set(adapterContext, {
         cloudflare: {
           env,
           ctx,
         },
-      }
-
-      const context = new Map([[adapterContext, contextValue]])
+      })
       return handler(request, context)
     } catch (error: unknown) {
       console.error(error)

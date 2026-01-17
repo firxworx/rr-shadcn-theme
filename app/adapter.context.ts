@@ -1,4 +1,4 @@
-import { unstable_createContext } from 'react-router'
+import { createContext } from 'react-router'
 
 export type AdapterContext = {
   cloudflare: {
@@ -10,4 +10,4 @@ export type AdapterContext = {
 /**
  * Context value is populated in worker entrypoint.
  */
-export const adapterContext = unstable_createContext<AdapterContext>()
+export const adapterContext = createContext<AdapterContext>()
