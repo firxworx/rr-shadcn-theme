@@ -1,11 +1,9 @@
-import { useCallback } from 'react'
 import { MoonIcon, SunIcon } from 'lucide-react'
+import { useCallback } from 'react'
 import { Form, href, useFetcher } from 'react-router'
-
-import type { action as themeAction } from '@/routes/api_.theme'
-
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import type { action as themeAction } from '@/routes/api_.theme'
 import { THEME_INPUT_NAME, type ThemeMode } from '@/theme/theme.schema'
 
 interface ThemeSwitchProps {

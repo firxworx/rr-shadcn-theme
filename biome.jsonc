@@ -6,8 +6,12 @@
     "useIgnoreFile": true,
     "defaultBranch": "main"
   },
-  "organizeImports": {
-    "enabled": false
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   },
   "formatter": {
     "enabled": true,
@@ -60,8 +64,7 @@
         }
       },
       "nursery": {
-        "recommended": true,
-        "noProcessEnv": "error"
+        "recommended": true
       }
     }
   },
@@ -86,13 +89,14 @@
   "css": {
     "parser": {
       "allowWrongLineComments": false,
-      "cssModules": false
+      "cssModules": false,
+      "tailwindDirectives": true
     }
   },
   "overrides": [
     // support component and props/value patterns that prefer indexed keys
     {
-      "include": ["*.tsx"],
+      "includes": ["*.tsx"],
       "linter": {
         "rules": {
           "complexity": {
@@ -103,7 +107,7 @@
     },
     // react-router v7 boilerplate uses `{}` pattern for empty route meta args
     {
-      "include": ["app/*routes*/**/*.tsx"],
+      "includes": ["app/*routes*/**/*.tsx"],
       "linter": {
         "rules": {
           "correctness": {
@@ -114,7 +118,7 @@
     },
     // loosen rules for tests to allow `any`
     {
-      "include": ["test*/**", "**/*.test.ts", "**/*.test.tsx"],
+      "includes": ["test*/**", "**/*.test.ts", "**/*.test.tsx"],
       "linter": {
         "rules": {
           "complexity": {
@@ -128,32 +132,6 @@
           }
         }
       }
-    },
-    // config files
-    {
-      "include": ["drizzle.config.ts"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noProcessEnv": "off"
-          }
-        }
-      }
     }
-  ],
-  "files": {
-    "ignore": [
-      // pnpm and npm format package.json differently than biome so ignore to avoid unnecessary changes in git
-      "package.json",
-
-      // vscode snippets
-      "./.vscode/*.code-snippets",
-
-      // other patterns (also see .gitignore when `vcs.useIgnoreFile` is `true`)
-      "**/node_modules",
-      "**/migrations",
-      "**/coverage",
-      "**/storybook-static"
-    ]
-  }
+  ]
 }

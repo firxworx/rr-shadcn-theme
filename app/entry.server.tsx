@@ -1,7 +1,7 @@
-import type { AppLoadContext, EntryContext } from 'react-router'
-import { ServerRouter } from 'react-router'
 import { isbot } from 'isbot'
 import { renderToReadableStream } from 'react-dom/server'
+import type { AppLoadContext, EntryContext } from 'react-router'
+import { ServerRouter } from 'react-router'
 
 /**
  * Alternate server entrypoint suitable for Cloudflare workers.
@@ -19,7 +19,6 @@ export default async function handleRequest(
   const body = await renderToReadableStream(<ServerRouter context={routerContext} url={request.url} />, {
     signal: request.signal,
     onError(error: unknown) {
-      // biome-ignore lint/style/noParameterAssign: exactly as per react-router v7 core
       responseStatusCode = 500
       // log streaming rendering errors from inside the shell.
       //

@@ -47,8 +47,7 @@
 
   // autocorrect lint/format issues on save with biome
   "editor.codeActionsOnSave": {
-    "quickfix.biome": "explicit",
-    "source.organizeImports.biome": "explicit"
+    "source.fixAll.biome": "explicit"
   },
 
   // ensure intellisense offers autocomplete for tailwind classes
